@@ -31,3 +31,19 @@ build/
 
 ### VS Code ###
 .vscode/
+# Java
+*.class
+*.log
+target/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# JDK / Local tools (VERY IMPORTANT)
+oracleJdk-*
+jdk-*
