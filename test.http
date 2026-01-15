@@ -1,0 +1,14 @@
+POST http://localhost:8080/events/batch
+Content-Type: application/json
+
+[
+  {
+    "eventId": "E-1",
+    "eventTime": "2026-01-15T10:00:00Z",
+    "machineId": "M-1",
+    "factoryId": "F-1",
+    "lineId": "L-1",
+    "durationMs": 1000,
+    "defectCount": 0
+  }
+]
