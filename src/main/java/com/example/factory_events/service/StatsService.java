@@ -6,9 +6,9 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.example.factory_events.dto.StatsResult;
 import com.example.factory_events.model.MachineEvent;
 import com.example.factory_events.repository.MachineEventRepository;
-
 
 @Service
 public class StatsService {
@@ -20,6 +20,9 @@ public class StatsService {
     }
 
     public StatsResult getStats(String machineId, Instant start, Instant end) {
+        if (start.isAfter(end) || start.equals(end)) {
+            throw new IllegalArgumentException("Start time must be before end time");
+        }
 
         List<MachineEvent> events =
                 repo.findByMachineIdAndEventTimeGreaterThanEqualAndEventTimeLessThan(
@@ -33,14 +36,9 @@ public class StatsService {
                 .mapToLong(MachineEvent::getDefectCount)
                 .sum();
 
-        double windowHours =
-                Duration.between(start, end).toSeconds() / 3600.0;
-
-        double avgDefectRate =
-                windowHours == 0 ? 0 : defectsCount / windowHours;
-
-        String status =
-                avgDefectRate < 2.0 ? "Healthy" : "Warning";
+        double windowHours = Duration.between(start, end).toSeconds() / 3600.0;
+        double avgDefectRate = windowHours == 0 ? 0 : defectsCount / windowHours;
+        String status = avgDefectRate < 2.0 ? "Healthy" : "Warning";
 
         return new StatsResult(
                 machineId,

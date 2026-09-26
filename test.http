@@ -1,14 +1,52 @@
+### Health Check
+GET http://localhost:8080/health
+
+### OpenAPI / Swagger UI
+GET http://localhost:8080/swagger-ui/index.html
+
+### Actuator Prometheus Metrics
+GET http://localhost:8080/actuator/prometheus
+
+### Batch Event Ingestion (Normal & Corrections)
 POST http://localhost:8080/events/batch
 Content-Type: application/json
 
 [
   {
-    "eventId": "E-1",
+    "eventId": "EVT-1001",
     "eventTime": "2026-01-15T10:00:00Z",
-    "machineId": "M-1",
-    "factoryId": "F-1",
-    "lineId": "L-1",
-    "durationMs": 1000,
+    "machineId": "MCH-01",
+    "factoryId": "FAC-01",
+    "lineId": "LINE-A",
+    "durationMs": 1500,
     "defectCount": 0
+  },
+  {
+    "eventId": "EVT-1002",
+    "eventTime": "2026-01-15T10:05:00Z",
+    "machineId": "MCH-01",
+    "factoryId": "FAC-01",
+    "lineId": "LINE-A",
+    "durationMs": 2000,
+    "defectCount": -1
   }
 ]
+
+### Update Event (Corrected Defect Count, Same Event Time)
+POST http://localhost:8080/events/batch
+Content-Type: application/json
+
+[
+  {
+    "eventId": "EVT-1002",
+    "eventTime": "2026-01-15T10:05:00Z",
+    "machineId": "MCH-01",
+    "factoryId": "FAC-01",
+    "lineId": "LINE-A",
+    "durationMs": 2000,
+    "defectCount": 2
+  }
+]
+
+### Machine Statistics Query
+GET http://localhost:8080/stats?machineId=MCH-01&start=2026-01-15T00:00:00Z&end=2026-01-15T23:59:59Z

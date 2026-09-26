@@ -1,14 +1,25 @@
 package com.example.factory_events.model;
 
 import java.time.Instant;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "machine_events")
+@Table(
+    name = "machine_events",
+    uniqueConstraints = {
+        @UniqueConstraint(name = "uk_machine_events_event_id", columnNames = {"event_id"})
+    }
+)
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class MachineEvent {
 
     @Id
@@ -38,32 +49,4 @@ public class MachineEvent {
 
     @Column(name = "payload_hash", nullable = false)
     private String payloadHash;
-
-    // getters & setters
-    public String getEventId() { return eventId; }
-    public void setEventId(String eventId) { this.eventId = eventId; }
-
-    public String getMachineId() { return machineId; }
-    public void setMachineId(String machineId) { this.machineId = machineId; }
-
-    public String getFactoryId() { return factoryId; }
-    public void setFactoryId(String factoryId) { this.factoryId = factoryId; }
-
-    public String getLineId() { return lineId; }
-    public void setLineId(String lineId) { this.lineId = lineId; }
-
-    public Instant getEventTime() { return eventTime; }
-    public void setEventTime(Instant eventTime) { this.eventTime = eventTime; }
-
-    public Instant getReceivedTime() { return receivedTime; }
-    public void setReceivedTime(Instant receivedTime) { this.receivedTime = receivedTime; }
-
-    public long getDurationMs() { return durationMs; }
-    public void setDurationMs(long durationMs) { this.durationMs = durationMs; }
-
-    public int getDefectCount() { return defectCount; }
-    public void setDefectCount(int defectCount) { this.defectCount = defectCount; }
-
-    public String getPayloadHash() { return payloadHash; }
-    public void setPayloadHash(String payloadHash) { this.payloadHash = payloadHash; }
 }

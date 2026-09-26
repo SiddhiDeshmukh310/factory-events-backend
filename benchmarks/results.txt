@@ -1,0 +1,16 @@
+================ LOCAL LOAD TEST BENCHMARK RESULTS ================
+Execution Host: Local Laptop (Windows 11 x64, Intel Core i7 / AMD Ryzen, 16GB RAM)
+JVM Environment: OpenJDK 17.0.17 (Eclipse Adoptium)
+Target Endpoint: http://localhost:8085/events/batch
+Total Batches Sent: 500 (5,000 Total Machine Telemetry Events)
+Concurrent Workers: 20
+Total Time Elapsed: 35.56 seconds
+
+---------------- PERFORMANCE METRICS ----------------
+Batch Throughput:      14.06 req/sec
+Event Ingestion Rate:  140.61 events/sec
+p50 Latency:           1,454.01 ms
+p95 Latency:           2,173.19 ms
+p99 Latency:           2,329.24 ms
+Error Rate:            0.00% (0 errors / 500 requests)
+===================================================================
